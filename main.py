@@ -1,20 +1,23 @@
 from pydantic_evals import Case, Dataset
-from pydantic_evals.evaluators import LLMJudge
+from pydantic_evals.evaluators import EqualsExpected
+
+def add_num(a: int,b:int) -> int:
+    return a+b
+
 
 dataset = Dataset(
-    name='llm_judge_example',
-    cases=[Case(inputs='What is 2+2?', expected_output='4')],
-    evaluators=[
-        LLMJudge(
-            rubric='Response is factually accurate based on the input',
-            include_input=True,
+    name="Calculator_checker",
+    cases=[
+        Case(
+            name="Positive number",
+            inputs=(10,20),
+            expected_output=30,
         )
+    ],
+    evaluators=[
+        EqualsExpected(),
     ],
 )
 
-# 4. Execute evaluation
-report = dataset.evaluate_sync()
-
-
-# 5. Display results
+report = dataset.evaluate_sync(lambda num : add_num(*num))
 report.print()
