@@ -1,5 +1,4 @@
 import logfire
-
 logfire.configure()
 
 with logfire.span('greeting'):
