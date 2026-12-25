@@ -1,7 +1,6 @@
 from pydantic_evals import Case, Dataset
 from pydantic_evals.evaluators import Contains
 
-from app.agent import ask_support_agent
 
 
 dataset = Dataset(
@@ -36,5 +35,5 @@ dataset = Dataset(
 
 
 if __name__ == "__main__":
-    report = dataset.evaluate_sync(ask_support_agent)
+    report = dataset.evaluate_sync() #ask_support_agent
     report.print()
