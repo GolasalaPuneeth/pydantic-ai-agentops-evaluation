@@ -15,5 +15,5 @@ class OrderSlip(BaseModel):
 
 class TrainingCard(BaseModel):
     version: str = Field(min_length=1)
-    model: str = "openai:gpt-4o-mini"
+    model: str = "groq:openai/gpt-oss-120b"
     instructions: str = Field(min_length=1)

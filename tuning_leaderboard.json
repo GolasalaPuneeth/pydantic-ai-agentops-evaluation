@@ -1,0 +1,20 @@
+[
+  {
+    "version": "day_1_vague",
+    "model": "groq:openai/gpt-oss-120b",
+    "avg_score": 1.0,
+    "failures": 0
+  },
+  {
+    "version": "day_2_clear_rules",
+    "model": "groq:openai/gpt-oss-120b",
+    "avg_score": 1.0,
+    "failures": 0
+  },
+  {
+    "version": "day_3_vip_care",
+    "model": "groq:openai/gpt-oss-120b",
+    "avg_score": 1.0,
+    "failures": 0
+  }
+]
