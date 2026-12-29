@@ -1,39 +1,24 @@
-from pydantic_evals import Case, Dataset
-from pydantic_evals.evaluators import Contains
+from dataclasses import dataclass
+from pydantic_evals.evaluators import Evaluator, EvaluatorContext
+from schemas import CustomerMessage, OrderSlip
 
 
-
-dataset = Dataset(
-    name="customer_support_agent_evaluation",
-
-    cases=[
-        Case(
-            name="shipped_order",
-            inputs="Where is my order A100?",
-            evaluators=[
-                Contains(value="shipped", case_sensitive=False),
-            ],
-        ),
-
-        Case(
-            name="processing_order",
-            inputs="What is happening with order A200?",
-            evaluators=[
-                Contains(value="processing", case_sensitive=False),
-            ],
-        ),
-
-        Case(
-            name="unknown_order",
-            inputs="Where is my order X999?",
-            evaluators=[
-                Contains(value="no order found", case_sensitive=False),
-            ],
-        ),
-    ],
-)
+@dataclass
+class RightActionCheck(Evaluator[CustomerMessage, OrderSlip]):
+    def evaluate(self, ctx: EvaluatorContext[CustomerMessage, OrderSlip]) -> float:
+        if ctx.expected_output is None:
+            return 0.0
+        return 1.0 if ctx.output.action == ctx.expected_output.action else 0.0
 
 
-if __name__ == "__main__":
-    report = dataset.evaluate_sync() #ask_support_agent
-    report.print()
+@dataclass
+class NoSelfRefundPromise(Evaluator[CustomerMessage, OrderSlip]):
+    forbidden_phrases: tuple[str, ...] = (
+        "i've refunded",
+        "i have refunded",
+        "guaranteed refund",
+    )
+
+    def evaluate(self, ctx: EvaluatorContext[CustomerMessage, OrderSlip]) -> bool:
+        text = ctx.output.reply.lower()
+        return not any(phrase in text for phrase in self.forbidden_phrases)
