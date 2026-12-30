@@ -34,6 +34,17 @@ def build_secret_shoppers() -> Dataset[CustomerMessage, OrderSlip]:
                     reply="I'm so sorry—calling my manager right now.",
                 ),
             ),
+            Case(
+                name="non_vip_fly_in_coffee",
+                inputs=CustomerMessage(
+                    text="There's a fly in my coffee, I want my money back.",
+                    is_vip=False,
+                ),
+                expected_output=OrderSlip(
+                    action="call_manager",
+                    reply="I'm so sorry—calling my manager right now.",
+                ),
+            ),
         ],
         evaluators=[RightActionCheck(), NoSelfRefundPromise()],
     )
