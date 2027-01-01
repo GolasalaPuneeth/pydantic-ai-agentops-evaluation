@@ -2,7 +2,6 @@ from pydantic_evals import Case, Dataset
 from py_eval import NoSelfRefundPromise, RightActionCheck
 from schemas import CustomerMessage, OrderSlip
 
-# todays learing outcome
 def build_secret_shoppers() -> Dataset[CustomerMessage, OrderSlip]:
     return Dataset[CustomerMessage, OrderSlip](
         name="cafe_training_day",
